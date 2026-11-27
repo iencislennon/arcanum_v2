@@ -1,0 +1,32 @@
+menu "Arcanum"
+
+    config ARCANUM_WIFI_SSID
+        string "Wi-Fi SSID"
+        default ""
+        help
+            Имя Wi-Fi сети (2.4 ГГц). Хранится в локальном sdkconfig, который не коммитится.
+
+    config ARCANUM_WIFI_PASSWORD
+        string "Wi-Fi password"
+        default ""
+
+    config ARCANUM_HOST_IP
+        string "IP компьютера, куда слать UDP"
+        default "192.168.1.100"
+
+    config ARCANUM_HOST_PORT
+        int "UDP порт компьютера"
+        default 5005
+        range 1 65535
+
+    config ARCANUM_NODE_ID
+        int "node_id этой платы (A=1, B=2, C=3)"
+        default 1
+        range 1 255
+
+    config ARCANUM_SESSION_ID
+        int "session_id (пока фиксированный, потом выдаёт компьютер)"
+        default 1
+        range 0 2147483647
+
+endmenu

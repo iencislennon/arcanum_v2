@@ -1,0 +1,41 @@
+menu "Arcanum ranging (HC-SR04)"
+
+    config ARCANUM_RANGE_PORT
+        int "UDP-порт, на котором плата слушает команды дальномеров"
+        default 5006
+        range 1 65535
+
+    config ARCANUM_RANGE_FIRST_SENSOR_INDEX
+        int "Индекс первого датчика платы (A=1 -> U1, B=3 -> U3, C=5 -> U5)"
+        default 1
+        range 1 6
+
+    config ARCANUM_RANGE_SENSOR_COUNT
+        int "Сколько датчиков подключено к этой плате (1 или 2)"
+        default 1
+        range 1 2
+
+    config ARCANUM_RANGE_TRIG1
+        int "GPIO TRIG первого датчика"
+        default 18
+
+    config ARCANUM_RANGE_ECHO1
+        int "GPIO ECHO первого датчика (только через делитель до 3.3 В!)"
+        default 19
+
+    config ARCANUM_RANGE_TRIG2
+        int "GPIO TRIG второго датчика"
+        default 21
+
+    config ARCANUM_RANGE_ECHO2
+        int "GPIO ECHO второго датчика (только через делитель до 3.3 В!)"
+        default 22
+
+    config ARCANUM_RANGE_BENCH
+        bool "Стендовый режим: самой измерять каждые 0.5 с и печатать в Serial (шаги 41-42)"
+        default n
+        help
+            Только для проверки датчика без компьютера. В рабочей системе выключить:
+            ультразвук должен запускать только планировщик компьютера.
+
+endmenu

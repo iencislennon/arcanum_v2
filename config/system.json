@@ -1,0 +1,20 @@
+{
+  "_comment": "IP плат смотрите в логе прошивки: 'IP получен'. Подставьте свои.",
+  "nodes": {
+    "A": {"ip": "192.168.1.51", "range_port": 5006},
+    "B": {"ip": "192.168.1.52", "range_port": 5006},
+    "C": {"ip": "192.168.1.53", "range_port": 5006}
+  },
+  "audio": {
+    "sample_rate_hz": 16000,
+    "block_samples": 256,
+    "udp_port": 5005
+  },
+  "ranging": {
+    "between_sensors_ms": 100,
+    "sensor_timeout_ms": 80,
+    "change_threshold_m": 0.15,
+    "change_confirm_count": 3,
+    "baseline_window": 5
+  }
+}
