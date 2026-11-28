@@ -1,21 +1,48 @@
 menu "Arcanum"
 
+    choice ARCANUM_TRANSPORT
+        prompt "Как передавать звук на компьютер"
+        default ARCANUM_TRANSPORT_SERIAL
+        help
+            USB-Serial: звук идёт по тому же кабелю, которым шьёте плату. Ничего настраивать
+            не нужно, но idf.py monitor показывает мусор: смотрите вывод через arcanum_serial.
+            Wi-Fi: звук по UDP, нужна сеть 2.4 ГГц, SSID/пароль/IP компьютера ниже.
+
+        config ARCANUM_TRANSPORT_SERIAL
+            bool "USB-кабель (Serial)"
+        config ARCANUM_TRANSPORT_WIFI
+            bool "Wi-Fi (UDP)"
+    endchoice
+
+    config ARCANUM_SERIAL_BAUD
+        int "Скорость USB-Serial для звука (бод)"
+        depends on ARCANUM_TRANSPORT_SERIAL
+        default 2000000
+        help
+            Прошивка переключает порт на эту скорость сразу после старта (загрузчик
+            печатает на 115200). Стерео 16 кГц требует ~66 КБ/с. 2 Мбод проверены на мосте
+            CH9102 под macOS; ровно 921600 этот мост на Mac не держит (1/1.5/2 Мбод работают).
+
     config ARCANUM_WIFI_SSID
         string "Wi-Fi SSID"
+        depends on ARCANUM_TRANSPORT_WIFI
         default ""
         help
-            Имя Wi-Fi сети (2.4 ГГц). Хранится в локальном sdkconfig, который не коммитится.
+            Имя Wi-Fi сети (только 2.4 ГГц). Хранится в локальном sdkconfig, который не коммитится.
 
     config ARCANUM_WIFI_PASSWORD
         string "Wi-Fi password"
+        depends on ARCANUM_TRANSPORT_WIFI
         default ""
 
     config ARCANUM_HOST_IP
         string "IP компьютера, куда слать UDP"
+        depends on ARCANUM_TRANSPORT_WIFI
         default "192.168.1.100"
 
     config ARCANUM_HOST_PORT
         int "UDP порт компьютера"
+        depends on ARCANUM_TRANSPORT_WIFI
         default 5005
         range 1 65535
 
@@ -28,5 +55,10 @@ menu "Arcanum"
         int "session_id (пока фиксированный, потом выдаёт компьютер)"
         default 1
         range 0 2147483647
+
+    config ARCANUM_MIC_COUNT
+        int "Сколько микрофонов на плате (1 = M1, 2 = M1 левый + M2 правый)"
+        default 2
+        range 1 2
 
 endmenu

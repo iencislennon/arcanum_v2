@@ -21,8 +21,11 @@ endif()
 add_library(arcanum_core
   src/audio/wav.cpp
   src/audio/udp_receiver.cpp
+  src/audio/serial_frames.cpp
+  src/net/serial_port.cpp
   src/dsp/fft.cpp
   src/localization/gcc_phat.cpp
+  src/localization/clap_localizer.cpp
   src/config/config.cpp
   src/ranging/range_client.cpp
   src/ranging/range_scanner.cpp
@@ -44,6 +47,10 @@ add_executable(record_wav src/apps/record_wav.cpp)
 target_link_libraries(record_wav PRIVATE arcanum_core)
 add_executable(range_cli src/apps/range_cli.cpp)
 target_link_libraries(range_cli PRIVATE arcanum_core)
+add_executable(arcanum_serial src/apps/arcanum_serial.cpp)
+target_link_libraries(arcanum_serial PRIVATE arcanum_core)
+add_executable(analyze_wav src/apps/analyze_wav.cpp)
+target_link_libraries(analyze_wav PRIVATE arcanum_core)
 
 option(ARCANUM_BUILD_TESTS "Build unit tests" ON)
 if(ARCANUM_BUILD_TESTS)
@@ -55,7 +62,7 @@ if(ARCANUM_BUILD_TESTS)
     set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
     FetchContent_MakeAvailable(googletest)
   endif()
-  add_executable(core_tests tests/core_tests.cpp tests/range_tests.cpp)
+  add_executable(core_tests tests/core_tests.cpp tests/range_tests.cpp tests/serial_tests.cpp)
   target_link_libraries(core_tests PRIVATE arcanum_core GTest::gtest_main)
   target_compile_definitions(core_tests PRIVATE ARCANUM_SOURCE_DIR="${CMAKE_SOURCE_DIR}")
   add_test(NAME core_tests COMMAND core_tests)

@@ -1,0 +1,7 @@
+# Значения по умолчанию для новой сборки (применяются, если sdkconfig ещё нет).
+# Если sdkconfig уже есть (старая сборка), удалите его или поменяйте эти пункты в menuconfig.
+# Скорость USB-Serial для звука задаётся в menuconfig -> Arcanum (по умолчанию 921600).
+
+# Плата с 4 МБ флеша; большой раздел под программу (1.5 МБ вместо 1 МБ).
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y

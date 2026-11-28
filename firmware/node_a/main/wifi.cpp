@@ -1,5 +1,9 @@
 #include "wifi.hpp"
 
+#include "sdkconfig.h"
+
+#if CONFIG_ARCANUM_TRANSPORT_WIFI  // в режиме USB-Serial Wi-Fi не нужен
+
 #include <cstdint>
 #include <cstring>
 
@@ -73,3 +77,5 @@ bool wifi_connect_blocking(int timeout_ms) {
 }
 
 }  // namespace arcanum
+
+#endif  // CONFIG_ARCANUM_TRANSPORT_WIFI
